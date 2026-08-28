@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  /* Osigurava da sva input polja, dropdown-ovi i tekstualne oblasti imaju tamni tekst i bijelu pozadinu */
+  input,
+  textarea,
+  select,
+  option {
+    color: #0f172a !important; /* Veoma tamna slate-900 boja */
+    background-color: #ffffff !important;
+  }
+
+  /* Boja teksta dok je polje prazno (placeholder) */
+  input::placeholder,
+  textarea::placeholder {
+    color: #64748b !important; /* slate-500 */
+    opacity: 1 !important;
+  }
+
+  /* Boja teksta za tijelo stranice */
+  body {
+    color: #0f172a !important;
+  }
+}
+
+/* Agresivniji selektor ako Tailwind komponente blokiraju CSS pravila */
+html body textarea,
+html body select,
+html body option {
+  color: #0f172a;
+  -webkit-text-fill-color: #0f172a; /* Rješava problem na Safari/Chrome auto-fill poljima */
+}
+
+button,
+select, 
+label, 
+option,
+h1, h2, h3, h4, h5, h6,
+table, thead, tr, th {
+  user-select: none; /* Onemogućava plavo selektovanje teksta mišem */
+}
+
+/* Uklanja kursor/crticu za kucanje unutar select menija i dugmadi */
+select:focus,
+button:focus {
+  caret-color: transparent !important;
+}
+
+button {
+  cursor: pointer;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}

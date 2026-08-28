@@ -1,0 +1,1608 @@
+{
+  "id": "fc98a7d3-74a4-429e-b922-c7d937768b48",
+  "prevId": "89378d4d-bc15-4e65-a9fe-0ddfe16ab71f",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.banke": {
+      "name": "banke",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "sifra": {
+          "name": "sifra",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "naziv": {
+          "name": "naziv",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ziro_racun": {
+          "name": "ziro_racun",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "aktivna": {
+          "name": "aktivna",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.isplatne_liste": {
+      "name": "isplatne_liste",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "obracun_id": {
+          "name": "obracun_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "radnik_id": {
+          "name": "radnik_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fond_sati": {
+          "name": "fond_sati",
+          "type": "numeric(6, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ostvareni_sati": {
+          "name": "ostvareni_sati",
+          "type": "numeric(6, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bruto_plata": {
+          "name": "bruto_plata",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "osnovna_plata": {
+          "name": "osnovna_plata",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "topli_obrok": {
+          "name": "topli_obrok",
+          "type": "numeric(10, 2)",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'0.00'"
+        },
+        "prevoz": {
+          "name": "prevoz",
+          "type": "numeric(10, 2)",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'0.00'"
+        },
+        "stimulacije_iznos": {
+          "name": "stimulacije_iznos",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'0.00'"
+        },
+        "doprinosi_iz_tereta_radnika": {
+          "name": "doprinosi_iz_tereta_radnika",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "doprinosi_na_teret_poslodavca": {
+          "name": "doprinosi_na_teret_poslodavca",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "porez": {
+          "name": "porez",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "poresko_oslobodjenje": {
+          "name": "poresko_oslobodjenje",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'0.00'"
+        },
+        "neto_plata": {
+          "name": "neto_plata",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ukupne_obustave": {
+          "name": "ukupne_obustave",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'0.00'"
+        },
+        "za_isplatu": {
+          "name": "za_isplatu",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "isplatne_liste_obracun_id_obracun_plata_id_fk": {
+          "name": "isplatne_liste_obracun_id_obracun_plata_id_fk",
+          "tableFrom": "isplatne_liste",
+          "tableTo": "obracun_plata",
+          "columnsFrom": [
+            "obracun_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "isplatne_liste_radnik_id_radnik_id_fk": {
+          "name": "isplatne_liste_radnik_id_radnik_id_fk",
+          "tableFrom": "isplatne_liste",
+          "tableTo": "radnik",
+          "columnsFrom": [
+            "radnik_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.istorija_obustava": {
+      "name": "istorija_obustava",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "radnik_id": {
+          "name": "radnik_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "obustava_id": {
+          "name": "obustava_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "mjesec": {
+          "name": "mjesec",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "godina": {
+          "name": "godina",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "iznos": {
+          "name": "iznos",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ukupno_rata": {
+          "name": "ukupno_rata",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 1
+        },
+        "trenutna_rata": {
+          "name": "trenutna_rata",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 1
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "istorija_obustava_radnik_id_radnik_id_fk": {
+          "name": "istorija_obustava_radnik_id_radnik_id_fk",
+          "tableFrom": "istorija_obustava",
+          "tableTo": "radnik",
+          "columnsFrom": [
+            "radnik_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "istorija_obustava_obustava_id_obustava_id_fk": {
+          "name": "istorija_obustava_obustava_id_obustava_id_fk",
+          "tableFrom": "istorija_obustava",
+          "tableTo": "obustava",
+          "columnsFrom": [
+            "obustava_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.istorija_poreske_kartice": {
+      "name": "istorija_poreske_kartice",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "radnik_id": {
+          "name": "radnik_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "faktor_odbitka": {
+          "name": "faktor_odbitka",
+          "type": "numeric(5, 2)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'1.00'"
+        },
+        "osnovni_odbitak": {
+          "name": "osnovni_odbitak",
+          "type": "numeric(10, 2)",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'0.00'"
+        },
+        "invalidnost_faktor": {
+          "name": "invalidnost_faktor",
+          "type": "numeric(5, 2)",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'0.00'"
+        },
+        "datum_od": {
+          "name": "datum_od",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "datum_do": {
+          "name": "datum_do",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "istorija_poreske_kartice_radnik_id_radnik_id_fk": {
+          "name": "istorija_poreske_kartice_radnik_id_radnik_id_fk",
+          "tableFrom": "istorija_poreske_kartice",
+          "tableTo": "radnik",
+          "columnsFrom": [
+            "radnik_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.istorija_prebivalista": {
+      "name": "istorija_prebivalista",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "radnik_id": {
+          "name": "radnik_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "opstina_id": {
+          "name": "opstina_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "adresa": {
+          "name": "adresa",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "datum_od": {
+          "name": "datum_od",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "datum_do": {
+          "name": "datum_do",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "istorija_prebivalista_radnik_id_radnik_id_fk": {
+          "name": "istorija_prebivalista_radnik_id_radnik_id_fk",
+          "tableFrom": "istorija_prebivalista",
+          "tableTo": "radnik",
+          "columnsFrom": [
+            "radnik_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "istorija_prebivalista_opstina_id_opstina_id_fk": {
+          "name": "istorija_prebivalista_opstina_id_opstina_id_fk",
+          "tableFrom": "istorija_prebivalista",
+          "tableTo": "opstina",
+          "columnsFrom": [
+            "opstina_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.istorija_stimulacija": {
+      "name": "istorija_stimulacija",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "radnik_id": {
+          "name": "radnik_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stimulacija_id": {
+          "name": "stimulacija_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "mjesec": {
+          "name": "mjesec",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "godina": {
+          "name": "godina",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "iznos": {
+          "name": "iznos",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "istorija_stimulacija_radnik_id_radnik_id_fk": {
+          "name": "istorija_stimulacija_radnik_id_radnik_id_fk",
+          "tableFrom": "istorija_stimulacija",
+          "tableTo": "radnik",
+          "columnsFrom": [
+            "radnik_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "istorija_stimulacija_stimulacija_id_stimulacija_id_fk": {
+          "name": "istorija_stimulacija_stimulacija_id_stimulacija_id_fk",
+          "tableFrom": "istorija_stimulacija",
+          "tableTo": "stimulacija",
+          "columnsFrom": [
+            "stimulacija_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.istorija_strucne_spreme": {
+      "name": "istorija_strucne_spreme",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "radnik_id": {
+          "name": "radnik_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "strucna_sprema_id": {
+          "name": "strucna_sprema_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "datum_od": {
+          "name": "datum_od",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "datum_do": {
+          "name": "datum_do",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "istorija_strucne_spreme_radnik_id_radnik_id_fk": {
+          "name": "istorija_strucne_spreme_radnik_id_radnik_id_fk",
+          "tableFrom": "istorija_strucne_spreme",
+          "tableTo": "radnik",
+          "columnsFrom": [
+            "radnik_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "istorija_strucne_spreme_strucna_sprema_id_strucna_sprema_id_fk": {
+          "name": "istorija_strucne_spreme_strucna_sprema_id_strucna_sprema_id_fk",
+          "tableFrom": "istorija_strucne_spreme",
+          "tableTo": "strucna_sprema",
+          "columnsFrom": [
+            "strucna_sprema_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.istorija_ugovora_o_radu": {
+      "name": "istorija_ugovora_o_radu",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "radnik_id": {
+          "name": "radnik_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "radno_mjesto_id": {
+          "name": "radno_mjesto_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "vrsta_rada_id": {
+          "name": "vrsta_rada_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tip_plate": {
+          "name": "tip_plate",
+          "type": "tip_plate",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'NETO'"
+        },
+        "ugovoreni_iznos": {
+          "name": "ugovoreni_iznos",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "iznos_toplog_obroka": {
+          "name": "iznos_toplog_obroka",
+          "type": "numeric(10, 2)",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'0.00'"
+        },
+        "iznos_prevoza": {
+          "name": "iznos_prevoza",
+          "type": "numeric(10, 2)",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'0.00'"
+        },
+        "koeficijent_radnog_mjesta": {
+          "name": "koeficijent_radnog_mjesta",
+          "type": "numeric(5, 2)",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'1.00'"
+        },
+        "datum_pocetka": {
+          "name": "datum_pocetka",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "datum_zavrsetka": {
+          "name": "datum_zavrsetka",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "aktivan": {
+          "name": "aktivan",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "napomena": {
+          "name": "napomena",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "istorija_ugovora_o_radu_radnik_id_radnik_id_fk": {
+          "name": "istorija_ugovora_o_radu_radnik_id_radnik_id_fk",
+          "tableFrom": "istorija_ugovora_o_radu",
+          "tableTo": "radnik",
+          "columnsFrom": [
+            "radnik_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "istorija_ugovora_o_radu_radno_mjesto_id_radno_mjesto_id_fk": {
+          "name": "istorija_ugovora_o_radu_radno_mjesto_id_radno_mjesto_id_fk",
+          "tableFrom": "istorija_ugovora_o_radu",
+          "tableTo": "radno_mjesto",
+          "columnsFrom": [
+            "radno_mjesto_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "istorija_ugovora_o_radu_vrsta_rada_id_vrste_rada_id_fk": {
+          "name": "istorija_ugovora_o_radu_vrsta_rada_id_vrste_rada_id_fk",
+          "tableFrom": "istorija_ugovora_o_radu",
+          "tableTo": "vrste_rada",
+          "columnsFrom": [
+            "vrsta_rada_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.konstante": {
+      "name": "konstante",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "naziv": {
+          "name": "naziv",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "vrijednost": {
+          "name": "vrijednost",
+          "type": "numeric(12, 4)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "opis": {
+          "name": "opis",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "godina": {
+          "name": "godina",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "konstante_naziv_unique": {
+          "name": "konstante_naziv_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "naziv"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.obracun_plata": {
+      "name": "obracun_plata",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "naziv": {
+          "name": "naziv",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "mjesec": {
+          "name": "mjesec",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "godina": {
+          "name": "godina",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "status_obracuna",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'NACRT'"
+        },
+        "datum_isplate": {
+          "name": "datum_isplate",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.obustava": {
+      "name": "obustava",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "naziv": {
+          "name": "naziv",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "opis": {
+          "name": "opis",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "banka_id": {
+          "name": "banka_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ziro_racun_primaloca": {
+          "name": "ziro_racun_primaloca",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "obustava_banka_id_banke_id_fk": {
+          "name": "obustava_banka_id_banke_id_fk",
+          "tableFrom": "obustava",
+          "tableTo": "banke",
+          "columnsFrom": [
+            "banka_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.opstina": {
+      "name": "opstina",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "naziv": {
+          "name": "naziv",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sifra_opstine": {
+          "name": "sifra_opstine",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "entitet": {
+          "name": "entitet",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'RS'"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.podaci_o_firmi": {
+      "name": "podaci_o_firmi",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "naziv": {
+          "name": "naziv",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "jib": {
+          "name": "jib",
+          "type": "varchar(13)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "pib": {
+          "name": "pib",
+          "type": "varchar(12)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "adresa": {
+          "name": "adresa",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "grad": {
+          "name": "grad",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ziro_racun": {
+          "name": "ziro_racun",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "banka_id": {
+          "name": "banka_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "odgovorno_lice": {
+          "name": "odgovorno_lice",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "telefon": {
+          "name": "telefon",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "email": {
+          "name": "email",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "podaci_o_firmi_banka_id_banke_id_fk": {
+          "name": "podaci_o_firmi_banka_id_banke_id_fk",
+          "tableFrom": "podaci_o_firmi",
+          "tableTo": "banke",
+          "columnsFrom": [
+            "banka_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "podaci_o_firmi_jib_unique": {
+          "name": "podaci_o_firmi_jib_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "jib"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.radnik": {
+      "name": "radnik",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "sifra": {
+          "name": "sifra",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "jmbg": {
+          "name": "jmbg",
+          "type": "varchar(13)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ime": {
+          "name": "ime",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prezime": {
+          "name": "prezime",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ime_roditelja": {
+          "name": "ime_roditelja",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "datum_rodenja": {
+          "name": "datum_rodenja",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "adresa": {
+          "name": "adresa",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "opstina_prebivalista_id": {
+          "name": "opstina_prebivalista_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "strucna_sprema_id": {
+          "name": "strucna_sprema_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ziro_racun": {
+          "name": "ziro_racun",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "banka_id": {
+          "name": "banka_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "aktivan": {
+          "name": "aktivan",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "radnik_opstina_prebivalista_id_opstina_id_fk": {
+          "name": "radnik_opstina_prebivalista_id_opstina_id_fk",
+          "tableFrom": "radnik",
+          "tableTo": "opstina",
+          "columnsFrom": [
+            "opstina_prebivalista_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "radnik_strucna_sprema_id_strucna_sprema_id_fk": {
+          "name": "radnik_strucna_sprema_id_strucna_sprema_id_fk",
+          "tableFrom": "radnik",
+          "tableTo": "strucna_sprema",
+          "columnsFrom": [
+            "strucna_sprema_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "radnik_banka_id_banke_id_fk": {
+          "name": "radnik_banka_id_banke_id_fk",
+          "tableFrom": "radnik",
+          "tableTo": "banke",
+          "columnsFrom": [
+            "banka_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "radnik_jmbg_unique": {
+          "name": "radnik_jmbg_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "jmbg"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.radno_mjesto": {
+      "name": "radno_mjesto",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "naziv": {
+          "name": "naziv",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sifra": {
+          "name": "sifra",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "opis": {
+          "name": "opis",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "potrebna_strucna_sprema_id": {
+          "name": "potrebna_strucna_sprema_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "radno_mjesto_potrebna_strucna_sprema_id_strucna_sprema_id_fk": {
+          "name": "radno_mjesto_potrebna_strucna_sprema_id_strucna_sprema_id_fk",
+          "tableFrom": "radno_mjesto",
+          "tableTo": "strucna_sprema",
+          "columnsFrom": [
+            "potrebna_strucna_sprema_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.sihterica": {
+      "name": "sihterica",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "radnik_id": {
+          "name": "radnik_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "mjesec": {
+          "name": "mjesec",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "godina": {
+          "name": "godina",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fond_sati": {
+          "name": "fond_sati",
+          "type": "numeric(6, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ostvareni_sati": {
+          "name": "ostvareni_sati",
+          "type": "numeric(6, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sati_bolovanja_do_30": {
+          "name": "sati_bolovanja_do_30",
+          "type": "numeric(6, 2)",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'0.00'"
+        },
+        "sati_bolovanja_preko_30": {
+          "name": "sati_bolovanja_preko_30",
+          "type": "numeric(6, 2)",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'0.00'"
+        },
+        "sati_godisnjeg_odmora": {
+          "name": "sati_godisnjeg_odmora",
+          "type": "numeric(6, 2)",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'0.00'"
+        },
+        "sati_placenog_odsustva": {
+          "name": "sati_placenog_odsustva",
+          "type": "numeric(6, 2)",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'0.00'"
+        },
+        "sati_prekovremeni": {
+          "name": "sati_prekovremeni",
+          "type": "numeric(6, 2)",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'0.00'"
+        },
+        "sati_praznik": {
+          "name": "sati_praznik",
+          "type": "numeric(6, 2)",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'0.00'"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "sihterica_radnik_id_radnik_id_fk": {
+          "name": "sihterica_radnik_id_radnik_id_fk",
+          "tableFrom": "sihterica",
+          "tableTo": "radnik",
+          "columnsFrom": [
+            "radnik_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.staz_radnika": {
+      "name": "staz_radnika",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "radnik_id": {
+          "name": "radnik_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "minuli_staz_godina": {
+          "name": "minuli_staz_godina",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "ukupni_staz_godina": {
+          "name": "ukupni_staz_godina",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "procenat_minulog_staza": {
+          "name": "procenat_minulog_staza",
+          "type": "numeric(5, 2)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'0.50'"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "staz_radnika_radnik_id_radnik_id_fk": {
+          "name": "staz_radnika_radnik_id_radnik_id_fk",
+          "tableFrom": "staz_radnika",
+          "tableTo": "radnik",
+          "columnsFrom": [
+            "radnik_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.stimulacija": {
+      "name": "stimulacija",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "naziv": {
+          "name": "naziv",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "opis": {
+          "name": "opis",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tip": {
+          "name": "tip",
+          "type": "tip_obrazca",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "vrijednost_default": {
+          "name": "vrijednost_default",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'0.00'"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.strucna_sprema": {
+      "name": "strucna_sprema",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "sifra": {
+          "name": "sifra",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "naziv": {
+          "name": "naziv",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stepen": {
+          "name": "stepen",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "koeficijent": {
+          "name": "koeficijent",
+          "type": "numeric(5, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "iznos_poreskog_oslobodjenja": {
+          "name": "iznos_poreskog_oslobodjenja",
+          "type": "numeric(10, 2)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'50.00'"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.vrste_rada": {
+      "name": "vrste_rada",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "sifra": {
+          "name": "sifra",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "naziv": {
+          "name": "naziv",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "procenat_isplate": {
+          "name": "procenat_isplate",
+          "type": "numeric(5, 2)",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'100.00'"
+        },
+        "ulazi_u_satnicu": {
+          "name": "ulazi_u_satnicu",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": true
+        },
+        "je_oporezivo": {
+          "name": "je_oporezivo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "vrste_rada_sifra_unique": {
+          "name": "vrste_rada_sifra_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "sifra"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.status_obracuna": {
+      "name": "status_obracuna",
+      "schema": "public",
+      "values": [
+        "NACRT",
+        "ZAKLJUČENO",
+        "ISPLAĆENO"
+      ]
+    },
+    "public.tip_obrazca": {
+      "name": "tip_obrazca",
+      "schema": "public",
+      "values": [
+        "PROCENAT_NETO",
+        "PROCENAT_BRUTO",
+        "FIKSNI_IZNOS"
+      ]
+    },
+    "public.tip_plate": {
+      "name": "tip_plate",
+      "schema": "public",
+      "values": [
+        "BRUTO",
+        "NETO"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
